@@ -43,14 +43,14 @@ sources:
     authors: ["Jens Niklas Eberhardt"]
     year: 2026
     location: "https://arxiv.org/abs/2609.20903"
-    type: "preprint"
+    type: "paper"
     relationship: "background"
     note: "Disproved real-rootedness of matroid Kazhdan-Lusztig and Z-polynomials via the extended binary Golay matroid."
   - title: "Chow polynomials and chain polynomials of matroids are not log-concave"
     authors: ["Gergely Berczi", "Basile Coron", "Christopher Eur", "Shiyue Li"]
     year: 2026
     location: "https://arxiv.org/abs/2610.17135"
-    type: "preprint"
+    type: "paper"
     relationship: "background"
     note: "Introduced the hyperplane-coalescence matroid construction (disproving log-concavity of Chow and chain polynomials), which Mingfei Guo used for a rank-7 Z-polynomial log-concavity counterexample."
 
