@@ -1,0 +1,116 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Rank-6 Non-Log-Concave Matroid Z-Polynomials (T(G_{4, q} + U_{3, n}))"
+  description: >-
+    Formal counterexample proving non-log-concavity of the matroid Z-polynomial Z_M(t) at rank 6,
+    sharpening Mingfei Guo's rank-7 counterexample T(G_{4, q} + G_{4, q}) built from the
+    hyperplane-coalescence construction of Berczi, Coron, Eur, and Li (arXiv:2610.17135).
+    Constructs the simple connected rank-6 matroids T(G_{4, 6, 181} + U_{3, n}) (abbreviated
+    G_{4, 181}) for all n >= 76 (sharp minimum witness n = 76) and verifies 0 < z_k for all
+    0 <= k <= 6 together with z_2^2 < z_1 * z_3.
+  authors:
+    - "Jacob (@Jac0xb)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Jacob (@Jac0xb)"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05B35", "05C31"]
+
+sources:
+  - title: "Rank-6 simple connected matroids T(G_{4, q} + U_{3, n}) with non-log-concave Z-polynomials"
+    type: "original-proof"
+    relationship: "other"
+    note: "AI-assisted mathematical counterexample construction and Lean 4 formalization under human oversight."
+  - title: "The Z-polynomial of a matroid"
+    authors: ["Nicholas Proudfoot", "Yuan Xu", "Ben Young"]
+    year: 2018
+    location: "https://arxiv.org/abs/1706.05575"
+    type: "paper"
+    relationship: "background"
+    note: "Electron. J. Combin. 25 (2018), Paper No. 1.26."
+  - title: "The Kazhdan-Lusztig polynomial of a matroid"
+    authors: ["Ben Elias", "Nicholas Proudfoot", "Max Wakefield"]
+    year: 2016
+    location: "https://arxiv.org/abs/1412.7408"
+    type: "paper"
+    relationship: "background"
+    note: "Adv. Math. 299 (2016), 36-70."
+  - title: "Condensed configurations and valuative matroid invariants"
+    authors: ["Jens Niklas Eberhardt"]
+    year: 2026
+    location: "https://arxiv.org/abs/2609.20903"
+    type: "preprint"
+    relationship: "background"
+    note: "Disproved real-rootedness of matroid Kazhdan-Lusztig and Z-polynomials via the extended binary Golay matroid."
+  - title: "Chow polynomials and chain polynomials of matroids are not log-concave"
+    authors: ["Gergely Berczi", "Basile Coron", "Christopher Eur", "Shiyue Li"]
+    year: 2026
+    location: "https://arxiv.org/abs/2610.17135"
+    type: "preprint"
+    relationship: "background"
+    note: "Introduced the hyperplane-coalescence matroid construction (disproving log-concavity of Chow and chain polynomials), which Mingfei Guo used for a rank-7 Z-polynomial log-concavity counterexample."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Complete end-to-end formalization of finite matroids via Whitney-Oxley rank axioms, lattice of
+    flats, Mobius function, characteristic polynomial, Kazhdan-Lusztig polynomial P_M(t), and
+    Z-polynomial Z_M(t); calibration on U_{2,3}; universal rank-6 flag f-vector formula for Z_M(t);
+    construction of G_{4, 6, 181} over F_181 via linearized-polynomial MRD codes; truncated direct sum
+    T(G_{4, 181} + U_{3, n}); and proof of z_2^2 < z_1 * z_3 for n = 76 and all n >= 76.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["AI-assisted (LLM)"]
+      framework: "Automated theorem proving workflow"
+      tool_setup: "AI-assisted mathematical proof discovery and Lean 4.35.0 formalization with Mathlib."
+  notes: >-
+    Formalized in Lean 4.35.0 with Mathlib (12 Lean modules, 0 sorry outside Challenge.lean,
+    0 native_decide, 0 set_option). Built cleanly via `lake build` (2106 jobs, exit 0) and verified
+    by `lake comparator --paranoid` across all 6 kernels (`Lean paranoid`, `lean4lean` [28,095 decls],
+    `nanoda`, `con-leche` [28,098 decls], `con-ron` [28,098 decls], `Lean default`) with axioms
+    strictly in `{propext, Quot.sound, Classical.choice}`.
+
+fidelity:
+  divergences: >-
+    None known. Finite matroids are defined via the canonical Whitney-Oxley rank axioms on Finset alpha,
+    with Z_M(t) = sum_{F in [botFlat, univ]} t^{rk F - rk botFlat} P_{[F, univ]}(t), matching
+    Proudfoot-Xu-Young (2018) verbatim.
+
+review:
+  status: "self-assessed"
+  reviewers: ["Jacob (@Jac0xb)"]
+  notes: >-
+    Definitions verified for anti-degeneracy (`FinMatroid`, `IsSimple`, `IsConnected`, `zPoly`
+    calibration on `U_{2,3}`). Full Lean v4.35.0 build (2,106 jobs, exit 0, 0 warnings outside
+    Challenge.lean) and 6-kernel `lake comparator --paranoid` accepted (`Your solution is okay!`;
+    lean4lean 28,095 decls, con-leche/con-ron 28,098 decls --verified).
+alignment:
+  namespace: "ZmRank6"
+  statements:
+    - source: "Calibration on U_{2,3}: Z_{U_{2,3}}(t) = 1 + 3t + t^2"
+      lean: "ZmRank6.zPoly_u23_calibration"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact polynomial check confirming non-degeneracy of FinMatroid.zPoly."
+    - source: "Rank-6 simple connected counterexample T(G_{4,181} + U_{3,76}) to Z_M(t) log-concavity"
+      lean: "ZmRank6.exists_simple_connected_rank6_zPoly_not_logConcave"
+      module: "Challenge"
+      status: "proved"
+      note: "Witnesses 0 < z_k (0 <= k <= 6) and z_2^2 < z_1 * z_3 at rank 6."
+    - source: "Infinitely many rank-6 simple connected counterexamples T(G_{4,181} + U_{3,n})"
+      lean: "ZmRank6.infinitely_many_simple_connected_rank6_zPoly_not_logConcave"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact Taylor shift at n = 76 + u proves z_2^2 < z_1 * z_3 for all n >= 76."
+
+acknowledgements: "Mathlib and the Lean 4 toolchain (Lean, Lake, Comparator, NanoDa, con-ron)."
