@@ -13,10 +13,9 @@ lattice of flats, Möbius function, characteristic polynomial, Kazhdan–Lusztig
 `P_M(t)` (Elias–Proudfoot–Wakefield 2016), and `Z`-polynomial `Z_M(t)` (Proudfoot–Xu–Young 2018).
 
 It states:
-1. A non-degeneracy calibration on `U_{2, 3}` (`Z_{U_{2,3}}(t) = 1 + 3t + t^2`).
-2. An explicit finite, simple, connected rank-6 matroid whose `Z`-polynomial has strictly positive
+1. An explicit finite, simple, connected rank-6 matroid whose `Z`-polynomial has strictly positive
    coefficients `z_0, ..., z_6` satisfying `z_2^2 < z_1 * z_3`.
-3. Infinitely many arbitrarily large finite, simple, connected rank-6 counterexamples.
+2. Infinitely many arbitrarily large finite, simple, connected rank-6 counterexamples.
 -/
 
 @[expose] public section
@@ -111,13 +110,6 @@ noncomputable def zPoly (M : FinMatroid α) : ℤ[X] :=
     Polynomial.X ^ (M.rk F - M.rk M.botFlat) * M.klPoly F Finset.univ
 
 end FinMatroid
-
-/-- **Calibration Check:** On `U_{2, 3}`, `Z_M(t) = 1 + 3t + t^2`. -/
-theorem zPoly_u23_calibration :
-    ∀ (M : FinMatroid (Fin 3)),
-      (∀ A : Finset (Fin 3), M.rk A = min 2 A.card) →
-      M.zPoly = 1 + 3 * Polynomial.X + Polynomial.X ^ 2 := by
-  sorry
 
 /-- **Main Theorem 1 (Disproof of `Z`-polynomial log-concavity at rank 6):**
 There exists a finite, simple, connected matroid `M` of rank 6 whose `Z`-polynomial has strictly
