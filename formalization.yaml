@@ -1,15 +1,20 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 version: v0.4
 project:
-  name: Rank-6 Non-Log-Concave Matroid Z-Polynomials (T(G_{4, q} + U_{3, n}))
+  name: Rank-6 Non-Log-Concave Matroid Z-Polynomial Counterexamples
   description: >-
-    Formal counterexample proving non-log-concavity of the matroid Z-polynomial Z_M(t) at rank 6, sharpening
-    Mingfei Guo's rank-7 counterexample T(G_{4, q} + G_{4, q}) built from the hyperplane-coalescence construction
-    of Berczi, Coron, Eur, and Li (arXiv:2610.17135). Constructs the simple connected rank-6 matroids
-    T(G_{4, 6, 181} + U_{3, n}) (abbreviated G_{4, 181}) for all n >= 76 (sharp minimum witness n = 76)
-    and verifies 0 < z_k for all 0 <= k <= 6 together with z_2^2 < z_1 * z_3. An elementary U_{2,3} calibration
-    check is retained as an ancillary check in Solution modules rather than a selected result. Novelty
-    is stated relative to the cited papers; broader priority across the wider literature is left open.
+    Self-contained Lean 4.35.0 formalization disproving log-concavity of the matroid Z-polynomial Z_M(t)
+    at rank 6 (sharpening Mingfei Guo's rank-7 counterexample built from the hyperplane-coalescence framework
+    of Berczi, Coron, Eur, and Li, arXiv:2610.17135). The two compared theorems in Challenge.lean prove:
+    (1) existence of a finite, simple, connected rank-6 matroid with strictly positive coefficients 0
+    < z_k (0 <= k <= 6) and z_2^2 < z_1 * z_3; and (2) existence of such simple, connected rank-6 counterexamples
+    on arbitrarily large ground sets (for every N : Nat, a witness with N <= Fintype.card alpha). Internally
+    in Solution modules (not part of the compared Challenge.lean statements), these existentials are witnessed
+    using truncated direct sums T(G_{4, 6, 181} + U_{3, n}); the compared Challenge.lean theorem proves
+    unbounded-cardinality existence rather than quantifying over every member of that named family. An
+    elementary U_{2,3} calibration check is retained as an ancillary check in Solution modules rather
+    than a selected result. Novelty is stated relative to the cited papers; broader priority across the
+    wider literature is left open.
   authors:
   - Jacob (@Jac0xb)
   license: Apache-2.0
@@ -22,7 +27,7 @@ classification:
   - 05B35
   - 05C31
 sources:
-- title: Rank-6 simple connected matroids T(G_{4, q} + U_{3, n}) with non-log-concave Z-polynomials
+- title: Rank-6 simple connected matroid counterexamples to Z-polynomial log-concavity
   type: original-proof
   relationship: other
   note: AI-assisted mathematical counterexample construction and Lean 4 formalization under human oversight.
@@ -72,11 +77,13 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Complete end-to-end formalization of finite matroids via Whitney-Oxley rank axioms, lattice of flats,
-    Mobius function, characteristic polynomial, Kazhdan-Lusztig polynomial P_M(t), and Z-polynomial Z_M(t);
-    universal rank-6 flag f-vector formula for Z_M(t); construction of G_{4, 6, 181} over F_181 via linearized-polynomial
-    MRD codes; truncated direct sum T(G_{4, 181} + U_{3, n}); and proof of z_2^2 < z_1 * z_3 for n = 76
-    and all n >= 76.
+    Complete end-to-end formalization from Whitney-Oxley rank axioms, lattice of flats, Mobius function,
+    characteristic polynomial, Kazhdan-Lusztig polynomial P_M(t), and Z-polynomial Z_M(t). Compared Challenge.lean
+    theorems prove existence (exists_simple_connected_rank6_zPoly_not_logConcave) and unbounded-cardinality
+    existence for every N (infinitely_many_simple_connected_rank6_zPoly_not_logConcave) of simple, connected
+    rank-6 matroids with 0 < z_k (0 <= k <= 6) and z_2^2 < z_1 * z_3. Internally in Solution modules,
+    these are witnessed via G_{4, 6, 181} over F_181 and truncated direct sums T(G_{4, 6, 181} + U_{3,
+    n}).
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -113,14 +120,20 @@ review:
 alignment:
   namespace: ZmRank6
   statements:
-  - source: Rank-6 simple connected counterexample T(G_{4,181} + U_{3,76}) to Z_M(t) log-concavity
+  - source: Existence of a rank-6 simple connected counterexample to Z_M(t) log-concavity
     lean: ZmRank6.exists_simple_connected_rank6_zPoly_not_logConcave
     module: Challenge
     status: proved
-    note: Witnesses 0 < z_k (0 <= k <= 6) and z_2^2 < z_1 * z_3 at rank 6.
-  - source: Infinitely many rank-6 simple connected counterexamples T(G_{4,181} + U_{3,n})
+    note: >-
+      Compared existential theorem: simple, connected, rank 6, 0 < z_k (0 <= k <= 6), and z_2^2 < z_1
+      * z_3 (witnessed internally in Solution by T(G_{4,6,181} + U_{3,76})).
+  - source: Unbounded-cardinality existence of rank-6 simple connected counterexamples (for all N, |E|
+      >= N)
     lean: ZmRank6.infinitely_many_simple_connected_rank6_zPoly_not_logConcave
     module: Challenge
     status: proved
-    note: Exact Taylor shift at n = 76 + u proves z_2^2 < z_1 * z_3 for all n >= 76.
+    note: >-
+      Compared theorem proves ∀ N : Nat, existence of a simple connected rank-6 counterexample with N
+      <= Fintype.card alpha (witnessed internally in Solution by members of T(G_{4,6,181} + U_{3,n});
+      the family-wide claim for all n >= 76 is internal to Solution, not part of the compared statement).
 acknowledgements: Mathlib and the Lean 4 toolchain (Lean, Lake, Comparator, NanoDa, con-ron).
